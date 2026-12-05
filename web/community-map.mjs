@@ -1,6 +1,6 @@
 import {streetMap} from './streets.mjs';
 
-const colour = count => count > 20 ? '#164d51' : count > 5 ? '#378981' : '#a6cfb5';
+const colour = count => count > 20 ? '#82213f' : count > 5 ? '#ed691e' : '#ffda77';
 export function communityMap(geometry, selectCommunity) {
   const map = L.map('community-map', {scrollWheelZoom:false, minZoom:6, maxZoom:18})
     .setView([44.68,-63.56],10);
@@ -17,7 +17,7 @@ export function communityMap(geometry, selectCommunity) {
       if (!geometry[name]) continue;
       const text = document.createElement('span');
       text.textContent = name + ' · ' + count + (count === 1 ? ' request' : ' requests');
-      L.geoJSON(geometry[name], {style:{color:'#154f52', weight:1.6, fillColor:colour(count), fillOpacity:.68}})
+      L.geoJSON(geometry[name], {style:{color:'#572d27', weight:1.6, fillColor:colour(count), fillOpacity:.76}})
         .bindTooltip(text).on('click', () => selectCommunity(name)).addTo(outlines);
       communities++;
       mapped += count;

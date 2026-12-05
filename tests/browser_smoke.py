@@ -46,6 +46,25 @@ def main():
                 assert page.locator("#summary tr").count() > 0
                 assert page.locator("#community-map path.leaflet-interactive").count() > 1
                 assert "selected requests mapped" in page.locator("#map-summary").inner_text()
+                icon = page.locator('link[rel="icon"]').evaluate("e => e.href")
+                assert icon.endswith("/example-tool/cone.svg")
+                assert page.request.get(icon).ok
+                page.set_viewport_size({"width": 320, "height": 790})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                area = page.locator("#summary button").first
+                name = area.inner_text()
+                area.press("Enter")
+                assert page.locator("#area").input_value() == name
+                assert page.locator("#report-title").inner_text() == name
+                assert page.locator(".total strong").inner_text() == str(page.locator("#rows tr").count())
+                assert page.locator(".measure .track").count() == 3
+                page.locator("#inspect").click()
+                assert page.locator("#rows").is_visible()
+                assert page.locator("#rows tr").first.locator("td").count() == 9
+                page.locator("#records summary").click()
+                page.locator("#all-communities").click()
+                assert page.locator("#area").input_value() == ""
+                page.set_viewport_size({"width": 1280, "height": 1000})
                 page.locator("#type").select_option("ROW Litter")
                 assert page.locator("#issues tr").count() > 0
                 page.locator("#area").select_option(index=1)

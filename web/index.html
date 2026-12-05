@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Halifax Street Maintenance Requests · CoolCode</title>
+    <title>Halifax Street Maintenance Requests · Streetwork Diary</title>
+    <link rel="icon" type="image/svg+xml" href="./cone.svg" />
+    <meta name="theme-color" content="#20232a" />
     <meta name="description" content="{{DESCRIPTION}}" />
     <link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/" />
     <link rel="stylesheet" href="./vendor/leaflet.css"><script defer src="./vendor/leaflet.js"></script><link rel="stylesheet" href="./style.css" />
@@ -17,12 +19,13 @@
     </header>
     <main>
       <div class="intro">
-        <h1>{{TITLE}}</h1>
-        <p>
-          Follow Halifax street-surface, litter and graffiti requests from
-          intake to closure. See where the city published a resolution or
-          additional fields.
-        </p>
+        <div class="mast">
+          <div class="identity">
+            <span>Halifax · Municipal service requests</span>
+            <h1>{{TITLE}}</h1>
+          </div>
+          <p>Where did people report street damage, litter or graffiti? Pick a week to see what Halifax recorded and how long requests took to close.</p>
+        </div>
         <p class="meta" id="meta" role="status">
           Loading the municipal records…
         </p>
@@ -33,18 +36,31 @@
           ><label>Request type<select id="type"></select></label
           ><label>Community<select id="area"></select></label>
         </div>
-        <section class="panel" aria-labelledby="map-heading">
+        <nav aria-label="Explore the selected requests">
+          <a href="#report-title">Totals</a>
+          <a href="#map-heading">Map</a>
+          <a href="#comparison">Communities</a>
+          <a href="#records">Records and CSV</a>
+        </nav>
+        <div class="overview">
+        <section class="panel report" aria-labelledby="report-title">
+          <h2 id="report-title">Selected requests</h2>
+          <div id="stats" aria-live="polite"></div>
+          <p class="caution">A closed request may be a referral. Closure alone does not confirm that the work was done.</p>
+          <a href="#records" id="inspect">See individual records ↓</a>
+        </section>
+        <section class="panel map" aria-labelledby="map-heading">
           <h2 id="map-heading">Requests by community</h2>
-          <p>Choose an area on the map or use the community menu. Shading shows requests within the municipal boundary.</p>
+          <p>Select a shaded area to focus on one community. Colours show totals within boundaries. Individual addresses are omitted.</p>
           <div id="community-map" class="record-map" role="region" aria-label="Interactive map of request totals by Halifax community"></div><div id="tile-notice" role="status" hidden>Some street-map tiles could not load. <button type="button" id="retry-tiles">Retry street map</button></div>
-          <div class="count-key" aria-label="Request totals"><span>1–5</span><span>6–20</span><span>21 or more</span></div>
+          <div class="count-key"><b>Requests</b><span>1–5</span><span>6–20</span><span>21 or more</span></div>
           <div class="map-tools"><button type="button" id="all-communities">Show all communities</button><p id="map-summary" role="status"></p></div>
         </section>
-        <div id="stats" class="cards" aria-live="polite"></div>
+        </div>
         <section class="panel">
-          <h2>What the city recorded</h2>
+          <h2 id="comparison">Compare communities</h2>
           <p id="coverage"></p>
-          <div class="scroll">
+          <div class="scroll comparison" tabindex="0" role="region" aria-label="Community counts">
             <table>
               <thead>
                 <tr>
@@ -74,10 +90,10 @@
             </table>
           </div>
         </section>
-        <section class="panel">
+        <section class="panel" id="records" tabindex="-1">
           <details>
             <summary>Individual request records</summary>
-            <div class="scroll">
+            <div class="scroll" tabindex="0" role="region" aria-label="Individual requests">
               <table>
                 <thead>
                   <tr>
@@ -86,7 +102,9 @@
                     <th>Community</th>
                     <th>Type</th>
                     <th>Status</th>
-                    <th>Published detail fields</th>
+                    <th>Days to close</th>
+                  <th>Resolution entry</th>
+                  <th>Published detail fields</th>
                     <th>Reported litter issue</th>
                   </tr>
                 </thead>
@@ -94,7 +112,7 @@
               </table>
             </div>
           </details>
-          <p><button id="csv">Download selection</button></p>
+          <p><button id="csv">Download selection (CSV)</button> <a href="#week">Back to filters ↑</a></p>
         </section>
       </section>
       <section class="panel">

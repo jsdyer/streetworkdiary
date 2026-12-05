@@ -3,7 +3,7 @@
 [Open Streetwork Diary](https://coolcode.ca/streetworkdiary/). Explore two Halifax Cityworks reporting weeks.
 
 <!-- coolcode:guide -->
-Choose a shaded community to filter the records for that area. Start with street-surface requests for April 1–7, 2025. Compare closed counts, published resolution coverage and custom-field coverage, then switch to another request type.
+Start with Halifax street-surface requests for April 1–7, 2025. Choose a shaded community on the map or select a name in the comparison table. Each bar shows the share of selected requests marked closed, with a resolution entry or with custom details. These groups can overlap. Open individual records to check the days to closure and resolution flags. A closed request may be a referral.
 <!-- /coolcode:guide -->
 
 The litter issue breakdown counts each request once per recognized municipal category. Only known labels from “Type of Litter/Issue” are included. The number of matching custom rows can therefore exceed the number with a displayed issue.

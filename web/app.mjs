@@ -1,5 +1,5 @@
 import {communityMap} from './community-map.mjs';
-import { by, choices, cards, row, csv } from "./common.mjs";
+import { by, choices, el, row, csv } from "./common.mjs";
 import { counts } from "./model.mjs";
 let data, drawMap;
 function period() {
@@ -33,24 +33,36 @@ function render() {
       (r) => !by("area").value || r[2] === by("area").value,
     ),
     c = counts(selected);
-  const pc = (n) => (c.total ? Math.round((100 * n) / c.total) + "%" : "—");
-  cards([
-    ["Requests", String(c.total), "Unique Cityworks IDs"],
-    ["Marked closed", String(c.closed), pc(c.closed) + " of this selection"],
-    [
-      "Custom detail",
-      String(c.detail),
-      pc(c.detail) + " have a matching detail row",
-    ],
-    [
-      "Median time to closure",
-      c.elapsed === null
-        ? "Unavailable"
-        : c.elapsed.toLocaleString("en-CA", { maximumFractionDigits: 2 }) +
-          " days",
-      "Closed requests with valid dates",
-    ],
-  ]);
+  const title = el("strong", c.total.toLocaleString("en-CA"));
+  const area = by("area").value || "All communities";
+  const total = el("p", c.total === 1 ? " request" : " requests");
+  total.className = "total";
+  total.prepend(title);
+  by("report-title").textContent = area;
+  const bars = [
+    ["Marked closed", c.closed],
+    ["Resolution recorded", c.resolution],
+    ["Custom details recorded", c.detail],
+  ].map(([label, count]) => {
+    const share = c.total ? count / c.total : 0;
+    const part = el("div");
+    part.className = "measure";
+    const value = el("b", count + (c.total ? " · " + Math.round(100 * share) + "%" : ""));
+    const track = el("div"), fill = el("span");
+    track.className = "track";
+    fill.style.width = (100 * share) + "%";
+    track.append(fill);
+    part.append(el("span", label), value, track);
+    return part;
+  });
+  const time = el("p", "Median time to closure");
+  time.className = "time";
+  const days = c.elapsed === null ? "Unavailable" :
+    c.elapsed.toLocaleString("en-CA", { maximumFractionDigits: 2 }) + (c.elapsed === 1 ? " day" : " days");
+  const timed = selected.filter(r => r[4] === "CLOSED" && Number.isFinite(r[5])).length;
+  time.append(el("strong", days), el("small", timed + " closed " +
+    (timed === 1 ? "request" : "requests") + " with valid dates"));
+  by("stats").replaceChildren(total, ...bars, time);
   by("coverage").textContent =
     c.resolution +
     " of " +
@@ -70,7 +82,19 @@ function render() {
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
       .map(([name, records]) => {
         const g = counts(records);
-        return row([name, g.total, g.closed, g.resolution, g.detail]);
+        const tr = row([name, g.total, g.closed, g.resolution, g.detail]);
+        if (name && !by("area").value) {
+          const button = el("button", name);
+          button.type = "button";
+          button.setAttribute("aria-label", "Show " + name + " requests");
+          button.onclick = () => {
+            by("area").value = name;
+            render();
+            by("area").focus();
+          };
+          tr.firstChild.replaceChildren(button);
+        }
+        return tr;
       }),
   );
   const issues = new Map();
@@ -96,6 +120,8 @@ function render() {
         r[2],
         r[1],
         r[4] || "Unreported",
+        r[5] ?? "—",
+        r[6] ? "Yes" : "No",
         r[7].join(", ") || "No matching row",
         r[9]?.join(" / ") || "—",
       ]),
@@ -148,7 +174,17 @@ try {
   by("work").hidden = false;
   const selectCommunity = name => { by("area").value = name; render(); };
   drawMap = communityMap(data.communities || {}, selectCommunity);
-  by("all-communities").onclick = () => selectCommunity("");
+  by("all-communities").onclick = () => {
+    selectCommunity("");
+    by("area").focus();
+  };
+  by("inspect").onclick = (event) => {
+    event.preventDefault();
+    const details = by("records").querySelector("details");
+    details.open = true;
+    details.querySelector("summary").focus();
+    details.scrollIntoView({block:"start"});
+  };
   setTypes();
 } catch {
   by("meta").textContent =
