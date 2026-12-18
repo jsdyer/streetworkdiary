@@ -1,9 +1,9 @@
 import {streetMap} from './streets.mjs';
 
 const colour = count => count > 20 ? '#82213f' : count > 5 ? '#ed691e' : '#ffda77';
-export function communityMap(geometry, selectCommunity) {
+export function communityMap(geometry, selectCommunity, city) {
   const map = L.map('community-map', {scrollWheelZoom:false, minZoom:6, maxZoom:18})
-    .setView([44.68,-63.56],10);
+    .setView(city.centre,10);
   streetMap(map).addTo(map);
   L.control.scale({imperial:false}).addTo(map);
   const outlines = L.featureGroup().addTo(map);
@@ -24,10 +24,10 @@ export function communityMap(geometry, selectCommunity) {
     }
     const bounds = outlines.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds, {padding:[14,14], maxZoom:13, animate:false});
-    else map.setView([44.68,-63.56],10,{animate:false});
+    else map.setView(city.centre,10,{animate:false});
     const status = document.getElementById('map-summary');
     status.textContent = mapped + ' of ' + total + ' selected requests mapped across ' + communities +
-      (communities === 1 ? ' community.' : ' communities.') +
+      ' ' + (communities === 1 ? city.unit : city.plural) + '.' +
       (total > mapped ? ' ' + (total-mapped) + (total-mapped === 1 ? ' request has' : ' requests have') + ' no matching named boundary.' : '');
   };
 }

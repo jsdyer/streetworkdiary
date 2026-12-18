@@ -1,13 +1,20 @@
 {
   "id": "streetworkdiary",
   "title": "Streetwork Diary",
-  "description": "Map Halifax street-service requests by community and compare closures and published resolution fields across two weeks.",
+  "description": "Map street requests in Halifax, Vancouver and Toronto. See which cases closed, which recorded service and how outcomes vary by area.",
   "category": "places",
   "tags": [
     "halifax",
     "municipal",
     "streets",
-    "service requests"
+    "service requests",
+    "Vancouver",
+    "Toronto",
+    "311",
+    "potholes",
+    "sidewalks",
+    "graffiti",
+    "wards"
   ],
   "icon": "map",
   "url": "/streetworkdiary/",
@@ -16,12 +23,38 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Cityworks request counts are mapped to Halifax’s published community boundaries and joined to municipal custom-field records.",
+    "detail": "Two intake weeks per city from Halifax Cityworks, Vancouver 3-1-1 and Toronto 311, mapped to municipal boundaries.",
     "cadence": "Weekly",
     "probes": [
       {
         "label": "Cityworks data retrieved",
         "url": "https://coolcode.ca/streetworkdiary/data/requests.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "requests"
+        }
+      },
+      {
+        "label": "Vancouver 311 data retrieved",
+        "url": "https://coolcode.ca/streetworkdiary/data/vancouver.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "requests"
+        }
+      },
+      {
+        "label": "Toronto 311 data retrieved",
+        "url": "https://coolcode.ca/streetworkdiary/data/toronto.json",
         "path": [
           "retrieved"
         ],

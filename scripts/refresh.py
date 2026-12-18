@@ -2,6 +2,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from source import day, query, records, save
 
+FIXED = date(2025, 4, 1)
 MAIN = "Cityworks_Service_Requests/FeatureServer/0"
 CUSTOM = "Cityworks_Service_Requests_Custom_Fields/FeatureServer/0"
 TYPES = ("Street Surface Maintenance", "ROW Litter", "Graffiti")
@@ -103,7 +104,7 @@ def community_boundaries(periods):
     return polygons
 
 
-def main():
+def halifax():
     last = query(
         MAIN,
         where="1=1",
@@ -116,7 +117,7 @@ def main():
         day(last["features"][0]["attributes"]["DATE_INITIATED"])
     )
     end = latest - timedelta(days=latest.weekday())
-    fixed = date(2025, 4, 1)
+    fixed = FIXED
     periods = [
         window(fixed, fixed + timedelta(days=7)),
         window(end - timedelta(days=7), end),
@@ -130,6 +131,30 @@ def main():
         periods=periods,
         communities=community_boundaries(periods),
     )
+
+
+def main():
+    from cities import toronto, vancouver
+    from source import ROOT
+
+    # One unavailable portal must not prevent the other two cities updating.
+    # Leave the failed city's date, data and boundaries intact.
+    updated = 0
+    for name, collect in (
+        ("requests", halifax),
+        ("vancouver", lambda: vancouver(FIXED)),
+        ("toronto", lambda: toronto(FIXED)),
+    ):
+        try:
+            collect()
+        except Exception as exc:
+            if not (ROOT / "web/data" / (name + ".json")).exists():
+                raise
+            print(f"::warning::Retained {name}.json after {type(exc).__name__}: {str(exc)[:240]}")
+        else:
+            updated += 1
+    if not updated:
+        raise RuntimeError("No municipal snapshot could be updated")
 
 
 if __name__ == "__main__":

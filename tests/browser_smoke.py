@@ -1,5 +1,7 @@
 """Exercise the built site at a project subpath in Chromium."""
 
+import csv
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -79,6 +81,53 @@ def main():
                     "document.documentElement.scrollWidth <= window.innerWidth"
                 )
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                for city, default, filter_value, unit, column in [
+                    ("vancouver", "Pothole Case", "reason:Service provided", "local area", "closure_reason"),
+                    ("toronto", "Road Pothole / Road Damage", "status:Completed", "ward", "status"),
+                ]:
+                    page.click("#" + city)
+                    page.wait_for_selector("#work")
+                    assert page.locator("#" + city).get_attribute("aria-current") == "page"
+                    assert page.locator("#type").input_value() == default
+                    assert page.locator("#map-heading").inner_text().endswith(unit)
+                    assert page.locator("#litter").is_hidden()
+                    assert page.locator("#community-map path.leaflet-interactive").count() > 1
+                    data = json.loads((ROOT / "dist/data" / (city + ".json")).read_text())
+                    rows = [r for r in data["periods"][0]["rows"] if r["type"] == default]
+                    assert page.locator("#rows tr").count() == len(rows)
+                    if city == "toronto":
+                        assert "Time to completion unavailable" in page.locator("#stats").inner_text()
+                        assert "Days" not in page.locator("#rows-head").inner_text()
+                    for width in [320, 1280]:
+                        page.set_viewport_size({"width": width, "height": 920})
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                        page.evaluate("window.scrollTo(0, 0)")
+                        page.screenshot(path=str(screenshots / f"{city}-{width}.png"))
+                    page.select_option("#outcome", filter_value)
+                    key, value = filter_value.split(":")
+                    selected = [r for r in rows if r[key] == value]
+                    assert page.locator("#rows tr").count() == len(selected) > 0
+                    with page.expect_download() as pending:
+                        page.click("#csv")
+                    with Path(pending.value.path()).open(newline="") as f:
+                        exported = list(csv.DictReader(f))
+                    assert len(exported) == len(selected)
+                    assert all(r[column] == value and r["city"].lower() == city for r in exported)
+                    assert ("calendar_days_to_close" in exported[0]) == (city == "vancouver")
+                    page.reload()
+                    page.wait_for_selector("#work")
+                    assert page.locator("#outcome").input_value() == filter_value
+                    page.select_option("#outcome", "")
+                    page.select_option("#week", index=1)
+                    page.select_option("#type", "")
+                    assert page.locator("#rows tr").count() == len(data["periods"][1]["rows"])
+                    page.locator("#summary button").first.click()
+                    assert page.locator("#summary tr").count() == 1
+                    page.click("#all-communities")
+                    assert page.locator("#area").input_value() == ""
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?city=toronto&week=2012-01-01")
+                page.wait_for_selector("#filter-note")
+                assert page.locator("#week").input_value() == "2025-04-01"
                 assert not errors, errors
                 browser.close()
             print(

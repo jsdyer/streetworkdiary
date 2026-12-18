@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Halifax Street Maintenance Requests · Streetwork Diary</title>
+    <title>Streetwork Diary · Halifax, Vancouver and Toronto 311 Maps</title>
     <link rel="icon" type="image/svg+xml" href="./cone.svg" />
     <meta name="theme-color" content="#20232a" />
     <meta name="description" content="{{DESCRIPTION}}" />
@@ -21,38 +21,45 @@
       <div class="intro">
         <div class="mast">
           <div class="identity">
-            <span>Halifax · Municipal service requests</span>
+            <span>Municipal service requests</span>
             <h1>{{TITLE}}</h1>
           </div>
-          <p>Where did people report street damage, litter or graffiti? Pick a week to see what Halifax recorded and how long requests took to close.</p>
+          <p>Where did people report street damage, litter or graffiti? Map requests by week and see what each city recorded after the report.</p>
         </div>
+        <nav class="cities" aria-label="Choose a city">
+          <a href="?city=halifax" id="halifax">Halifax</a>
+          <a href="?city=vancouver" id="vancouver">Vancouver</a>
+          <a href="?city=toronto" id="toronto">Toronto</a>
+        </nav>
         <p class="meta" id="meta" role="status">
           Loading the municipal records…
         </p>
       </div>
       <section id="work" hidden>
+        <p id="filter-note" role="status" hidden></p>
         <div class="controls">
           <label>Intake week<select id="week"></select></label
           ><label>Request type<select id="type"></select></label
-          ><label>Community<select id="area"></select></label>
+          ><label><span id="area-label">Community</span><select id="area"></select></label>
+          <label>Outcome<select id="outcome"></select></label>
         </div>
         <nav aria-label="Explore the selected requests">
           <a href="#report-title">Totals</a>
           <a href="#map-heading">Map</a>
-          <a href="#comparison">Communities</a>
+          <a href="#comparison" id="compare-link">Communities</a>
           <a href="#records">Records and CSV</a>
         </nav>
         <div class="overview">
         <section class="panel report" aria-labelledby="report-title">
           <h2 id="report-title">Selected requests</h2>
           <div id="stats" aria-live="polite"></div>
-          <p class="caution">A closed request may be a referral. Closure alone does not confirm that the work was done.</p>
+          <p class="caution" id="caution"></p>
           <a href="#records" id="inspect">See individual records ↓</a>
         </section>
         <section class="panel map" aria-labelledby="map-heading">
           <h2 id="map-heading">Requests by community</h2>
-          <p>Select a shaded area to focus on one community. Colours show totals within boundaries. Individual addresses are omitted.</p>
-          <div id="community-map" class="record-map" role="region" aria-label="Interactive map of request totals by Halifax community"></div><div id="tile-notice" role="status" hidden>Some street-map tiles could not load. <button type="button" id="retry-tiles">Retry street map</button></div>
+          <p>Select a shaded area or a name in the table to narrow your results. Colours show totals within boundaries. Individual addresses are omitted.</p>
+          <div id="community-map" class="record-map" role="region" aria-labelledby="map-heading"></div><div id="tile-notice" role="status" hidden>Some street-map tiles could not load. <button type="button" id="retry-tiles">Retry street map</button></div>
           <div class="count-key"><b>Requests</b><span>1–5</span><span>6–20</span><span>21 or more</span></div>
           <div class="map-tools"><button type="button" id="all-communities">Show all communities</button><p id="map-summary" role="status"></p></div>
         </section>
@@ -60,22 +67,14 @@
         <section class="panel">
           <h2 id="comparison">Compare communities</h2>
           <p id="coverage"></p>
-          <div class="scroll comparison" tabindex="0" role="region" aria-label="Community counts">
+          <div class="scroll comparison" tabindex="0" role="region" aria-labelledby="comparison">
             <table>
-              <thead>
-                <tr>
-                  <th>Community</th>
-                  <th>Requests</th>
-                  <th>Closed</th>
-                  <th>With resolution</th>
-                  <th>With detail</th>
-                </tr>
-              </thead>
+              <thead id="summary-head"></thead>
               <tbody id="summary"></tbody>
             </table>
           </div>
         </section>
-        <section class="panel">
+        <section class="panel" id="litter">
           <h2>Reported litter issues</h2>
           <p id="issue-coverage"></p>
           <div class="scroll" id="issue-table">
@@ -95,19 +94,7 @@
             <summary>Individual request records</summary>
             <div class="scroll" tabindex="0" role="region" aria-label="Individual requests">
               <table>
-                <thead>
-                  <tr>
-                    <th>Request</th>
-                    <th>Opened</th>
-                    <th>Community</th>
-                    <th>Type</th>
-                    <th>Status</th>
-                    <th>Days to close</th>
-                  <th>Resolution entry</th>
-                  <th>Published detail fields</th>
-                    <th>Reported litter issue</th>
-                  </tr>
-                </thead>
+                <thead id="rows-head"></thead>
                 <tbody id="rows"></tbody>
               </table>
             </div>
@@ -136,7 +123,7 @@
             These records alone do not verify a completed repair.
           </p>
           <p>
-            The archive comparison uses the week beginning April 1, 2025 and the
+            For Halifax, the archive comparison uses the week beginning April 1, 2025 and the
             latest complete Monday–Sunday week before the newest published
             request. It includes street-surface maintenance, right-of-way litter
             and graffiti categories. Dates and boundaries use the published UTC
@@ -147,11 +134,23 @@
               >HRM Open Data Licence</a
             >.
           </p>
+          <p><b>Vancouver.</b> The <a href="https://opendata.vancouver.ca/explore/dataset/3-1-1-service-requests/">3-1-1 case file</a> lists both status and closure reason.
+            Requests are grouped by <a href="https://opendata.vancouver.ca/explore/dataset/local-area-boundary/">local area</a>.
+            Opening timestamps use Vancouver time. The closing field is a date, so a case closed on its opening day counts as zero calendar days.
+            Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a>.</p>
+          <p><b>Toronto.</b> The <a href="https://open.toronto.ca/dataset/311-service-requests-customer-initiated/">annual 311 files</a> give creation dates and statuses, without dates of closure or completion.
+            We use the date as published and match the number in each ward label to the <a href="https://open.toronto.ca/dataset/city-wards/">City’s ward boundaries</a>.
+            Historical statuses may have changed since publication.
+            Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.</p>
+          <p><b>Reading the maps.</b> Each city shows selected request types for April 1–7, 2025 and the full Monday–Sunday week preceding its newest published intake week.
+            Toronto and Vancouver have no public request ID in these files. Each row counts once, even when the displayed fields match another row.
+            Requests can concern the same problem. Cities publish different categories, dates and outcomes, so these counts cannot rank repair performance.
+            Filters work locally. The map sends tile coordinates for the displayed view to OpenStreetMap.</p>
         </details>
       </section>
     </main>
     <footer>
-      Halifax Regional Municipality open data · An independent CoolCode tool
+      City open data · An independent CoolCode tool by Jeffrey Dyer ·
      <a href="https://coolcode.ca/report/?tool=streetworkdiary" referrerpolicy="no-referrer">Report an issue</a></footer>
   </body>
 </html>
