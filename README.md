@@ -3,8 +3,19 @@
 [Open Streetwork Diary](https://coolcode.ca/streetworkdiary/). Map selected municipal street requests across two intake weeks in each of three cities. By Jeffrey Dyer.
 
 <!-- coolcode:guide -->
+In Halifax, choose Street Surface Maintenance for April 1–7, 2025 and open Time to closure. At day 7, 136 of 142 requests were marked closed. At day 30 the count reaches 141. Move the slider to see when the last request closed. Compare a newer intake week to see how many requests have had too little follow-up.
 Choose Vancouver and keep the April 1–7, 2025 pothole cases. Compare the number marked “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In Toronto, “Closed” and “Completed” are separate statuses. In Halifax, a populated resolution field can describe a referral. Select a shaded area or a name in the table to inspect its records and download a CSV.
 <!-- /coolcode:guide -->
+
+## [Time to closure](https://coolcode.ca/streetworkdiary/?city=halifax&days=30#closures)
+
+The step chart follows a fixed selection through time. Its denominator is every selected request, including open cases. The shortcuts count closures at or before days 1, 7, 30 and 90. The slider extends to at least 90 days and includes the longest measured closure. Its day is saved in the link. Changing a status or closure reason also changes the denominator. Avoid selecting only closed cases when studying the full intake week.
+
+Halifax uses the saved elapsed time in days rounded to two decimals. Vancouver uses the difference between local calendar dates, including zero for a same-day closure. Toronto does not publish a closing date in this file. No completion date is inferred.
+
+A valid recorded closure supplies its own interval. For unresolved requests the newest published intake date serves as a conservative reference, independent of the retrieval date or today’s clock. Halifax counts only full intervening days because the saved intake date omits the time of day. Vancouver counts calendar days. Requests with insufficient follow-up appear separately from those still unclosed in the snapshot after the chosen interval. Unknown statuses and unusable closure dates have their own count. These figures describe administrative records. A referral can close a request even when no physical repair is confirmed.
+
+The April 1–7, 2025 Halifax street-surface sample has 142 records, including 136 closures by day 7, 141 by day 30 and 141 by day 90. The longest recorded interval is 107.38 days. The tests keep the example tied to the fixed municipal sample and exercise missing dates, calendar changes and recent requests.
 
 ## What counts as work?
 

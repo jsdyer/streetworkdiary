@@ -53,6 +53,21 @@ def main():
                 assert page.request.get(icon).ok
                 page.set_viewport_size({"width": 320, "height": 790})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert page.locator("#by-day").inner_text() == "136 of 142"
+                assert "107.38 days" in page.locator("#slowest").inner_text()
+                page.locator('[data-day="30"]').click()
+                assert page.locator("#by-day").inner_text() == "141 of 142"
+                assert page.locator("#closure-later").inner_text() == "1"
+                page.locator("#deadline").press("End")
+                assert page.locator("#by-day").inner_text() == "142 of 142"
+                assert "days=108" in page.url
+                page.locator('[data-day="7"]').click()
+                assert "days=" not in page.url
+                page.select_option("#week", index=1)
+                page.locator('[data-day="90"]').click()
+                assert page.locator("#closure-outstanding").inner_text() == "0"
+                page.select_option("#week", index=0)
+                page.locator('[data-day="7"]').click()
                 area = page.locator("#summary button").first
                 name = area.inner_text()
                 area.press("Enter")
@@ -60,6 +75,7 @@ def main():
                 assert page.locator("#report-title").inner_text() == name
                 assert page.locator(".total strong").inner_text() == str(page.locator("#rows tr").count())
                 assert page.locator(".measure .track").count() == 3
+                assert page.locator("#by-day").inner_text().endswith(" of " + str(page.locator("#rows tr").count()))
                 page.locator("#inspect").click()
                 assert page.locator("#rows").is_visible()
                 assert page.locator("#rows tr").first.locator("td").count() == 9
@@ -95,7 +111,13 @@ def main():
                     data = json.loads((ROOT / "dist/data" / (city + ".json")).read_text())
                     rows = [r for r in data["periods"][0]["rows"] if r["type"] == default]
                     assert page.locator("#rows tr").count() == len(rows)
+                    if city == "vancouver":
+                        assert "calendar days" in page.locator("#day-value").inner_text()
+                        page.locator('[data-day="30"]').click()
+                        assert "days=30" in page.url
                     if city == "toronto":
+                        assert page.locator("#closures").is_hidden()
+                        assert page.locator("#closure-jump").is_hidden()
                         assert "Time to completion unavailable" in page.locator("#stats").inner_text()
                         assert "Days" not in page.locator("#rows-head").inner_text()
                     for width in [320, 1280]:
@@ -115,6 +137,10 @@ def main():
                     assert all(r[column] == value and r["city"].lower() == city for r in exported)
                     assert ("calendar_days_to_close" in exported[0]) == (city == "vancouver")
                     page.reload()
+                    if city == "vancouver":
+                        page.locator("#closures").wait_for()
+                        assert page.locator("#day-value").inner_text() == "30 calendar days"
+                        assert page.locator("#curve-filter").is_visible()
                     page.wait_for_selector("#work")
                     assert page.locator("#outcome").input_value() == filter_value
                     page.select_option("#outcome", "")

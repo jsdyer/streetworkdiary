@@ -1,3 +1,4 @@
+import {closureChart} from './curve.mjs';
 import {communityMap} from './community-map.mjs';
 import {by, choices, el, row, csv} from './common.mjs';
 import {cities, duration, matches, measures, median, outcomeChoices, records} from './model.mjs';
@@ -9,7 +10,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const unique = values => [...new Set(values)].sort((a, b) => a.localeCompare(b));
 const allAreas = 'All ' + city.plural;
 const format = n => n.toLocaleString('en-CA');
-let data, drawMap, initial = true;
+let data, drawMap, drawCurve, initial = true;
 
 function period() {
   return data.periods.find(p => p.start === by('week').value);
@@ -144,6 +145,7 @@ function details(selected) {
 function render() {
   const selected = matching().filter(r => !by('area').value || r.area === by('area').value);
   report(selected);
+  drawCurve(selected, !!by('outcome').value);
   comparison(selected);
   if (key === 'halifax') litter(selected);
   details(selected);
@@ -194,6 +196,7 @@ try {
   by('outcome').onchange = setAreas;
   by('area').onchange = render;
   by('work').hidden = false;
+  drawCurve = closureChart(key, data.sourceThrough, params);
   drawMap = communityMap(data.communities, selectArea, city);
   by('all-communities').onclick = () => {
     selectArea('');
@@ -207,6 +210,7 @@ try {
   };
   setTypes();
   initial = false;
+  if (location.hash === '#closures' && key !== 'toronto') by('closures').scrollIntoView();
 } catch {
   by('work').hidden = true;
   by('meta').textContent = 'The ' + city.name + ' snapshot could not load. Try another city, open the sources below or reload.';

@@ -46,6 +46,7 @@
         <nav aria-label="Explore the selected requests">
           <a href="#report-title">Totals</a>
           <a href="#map-heading">Map</a>
+          <a href="#closures" id="closure-jump" hidden>Time to closure</a>
           <a href="#comparison" id="compare-link">Communities</a>
           <a href="#records">Records and CSV</a>
         </nav>
@@ -64,6 +65,43 @@
           <div class="map-tools"><button type="button" id="all-communities">Show all communities</button><p id="map-summary" role="status"></p></div>
         </section>
         </div>
+        <section class="panel" id="closures" aria-labelledby="closure-title" hidden>
+          <h2 id="closure-title">How long did requests stay open?</h2>
+          <p id="closure-intro">Follow the cumulative count for the selected intake week. <span id="closure-clock"></span></p>
+          <p id="curve-filter" hidden>Outcome filter active. The curve only includes matching requests.</p>
+          <div class="closure-layout">
+            <div>
+              <div id="milestones" role="group" aria-label="Recorded closures by deadline">
+                <button type="button" data-day="1">By day 1<b></b></button>
+                <button type="button" data-day="7">By day 7<b></b></button>
+                <button type="button" data-day="30">By day 30<b></b></button>
+                <button type="button" data-day="90">By day 90<b></b></button>
+              </div>
+              <div class="curve" aria-hidden="true">
+                <span>100%</span><span>50%</span><span>0%</span>
+                <div class="plot">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="curve-line" fill="none" stroke="#135955" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+                  <div id="curve-marker"><i id="curve-dot"></i></div>
+                </div>
+                <div class="axis"><span>0</span><span id="day-max"></span></div>
+              </div>
+              <label for="deadline" class="range-title">Days since intake</label>
+              <input id="deadline" type="range" min="0" step="1" value="7">
+            </div>
+            <div class="deadline-panel" aria-live="polite" aria-atomic="true">
+              <h3>Recorded closed within <span id="day-value"></span></h3>
+              <strong id="by-day"></strong><span id="share"></span>
+              <dl>
+                <div><dt>Closed later</dt><dd id="closure-later"></dd></div>
+                <div><dt>No closure shown after that interval</dt><dd id="closure-outstanding"></dd></div>
+                <div><dt>Too recent to evaluate</dt><dd id="closure-recent"></dd></div>
+                <div><dt>Missing or unusable dates or status</dt><dd id="closure-unknown"></dd></div>
+              </dl>
+              <span id="slowest"></span>
+            </div>
+          </div>
+          <p id="observation"></p>
+        </section>
         <section class="panel">
           <h2 id="comparison">Compare communities</h2>
           <p id="coverage"></p>
