@@ -1,0 +1,493 @@
+{
+  "file": "potholes-2010-2014-checked-2026-12-24.csv",
+  "sha256": "2cbb6d04f32c1db0806709fc7e1a83abec9162c6cdf620783d9ba3d209387146",
+  "publisher": "City of Edmonton",
+  "source": "https://data.edmonton.ca/d/t2dn-x2z2",
+  "csv": "https://data.edmonton.ca/api/v3/views/t2dn-x2z2/export.csv",
+  "retrieved": "2026-12-24",
+  "first": 2010,
+  "last": 2014,
+  "example": "2013-03",
+  "rows": [
+    {
+      "date": "2010-01",
+      "reported": 6,
+      "paid": 0,
+      "unpaid": 6,
+      "cents": 0,
+      "line": 2
+    },
+    {
+      "date": "2010-02",
+      "reported": 3,
+      "paid": 1,
+      "unpaid": 2,
+      "cents": 40102,
+      "line": 3
+    },
+    {
+      "date": "2010-03",
+      "reported": 16,
+      "paid": 2,
+      "unpaid": 14,
+      "cents": 99897,
+      "line": 4
+    },
+    {
+      "date": "2010-04",
+      "reported": 13,
+      "paid": 1,
+      "unpaid": 12,
+      "cents": 36800,
+      "line": 5
+    },
+    {
+      "date": "2010-05",
+      "reported": 20,
+      "paid": 1,
+      "unpaid": 19,
+      "cents": 38700,
+      "line": 6
+    },
+    {
+      "date": "2010-06",
+      "reported": 19,
+      "paid": 0,
+      "unpaid": 19,
+      "cents": 0,
+      "line": 7
+    },
+    {
+      "date": "2010-07",
+      "reported": 27,
+      "paid": 8,
+      "unpaid": 19,
+      "cents": 635391,
+      "line": 8
+    },
+    {
+      "date": "2010-08",
+      "reported": 20,
+      "paid": 3,
+      "unpaid": 17,
+      "cents": 211840,
+      "line": 9
+    },
+    {
+      "date": "2010-09",
+      "reported": 11,
+      "paid": 1,
+      "unpaid": 10,
+      "cents": 60700,
+      "line": 10
+    },
+    {
+      "date": "2010-10",
+      "reported": 12,
+      "paid": 1,
+      "unpaid": 11,
+      "cents": 128390,
+      "line": 11
+    },
+    {
+      "date": "2010-11",
+      "reported": 8,
+      "paid": 0,
+      "unpaid": 8,
+      "cents": 0,
+      "line": 12
+    },
+    {
+      "date": "2010-12",
+      "reported": 0,
+      "paid": 0,
+      "unpaid": 0,
+      "cents": 0,
+      "line": 13
+    },
+    {
+      "date": "2011-01",
+      "reported": 4,
+      "paid": 0,
+      "unpaid": 4,
+      "cents": 0,
+      "line": 14
+    },
+    {
+      "date": "2011-02",
+      "reported": 47,
+      "paid": 17,
+      "unpaid": 30,
+      "cents": 1044705,
+      "line": 15
+    },
+    {
+      "date": "2011-03",
+      "reported": 200,
+      "paid": 67,
+      "unpaid": 133,
+      "cents": 2784777,
+      "line": 16
+    },
+    {
+      "date": "2011-04",
+      "reported": 218,
+      "paid": 52,
+      "unpaid": 166,
+      "cents": 2672326,
+      "line": 17
+    },
+    {
+      "date": "2011-05",
+      "reported": 129,
+      "paid": 30,
+      "unpaid": 99,
+      "cents": 1831396,
+      "line": 18
+    },
+    {
+      "date": "2011-06",
+      "reported": 55,
+      "paid": 10,
+      "unpaid": 45,
+      "cents": 679120,
+      "line": 19
+    },
+    {
+      "date": "2011-07",
+      "reported": 55,
+      "paid": 15,
+      "unpaid": 40,
+      "cents": 1240820,
+      "line": 20
+    },
+    {
+      "date": "2011-08",
+      "reported": 47,
+      "paid": 10,
+      "unpaid": 37,
+      "cents": 638600,
+      "line": 21
+    },
+    {
+      "date": "2011-09",
+      "reported": 18,
+      "paid": 4,
+      "unpaid": 14,
+      "cents": 442273,
+      "line": 22
+    },
+    {
+      "date": "2011-10",
+      "reported": 12,
+      "paid": 4,
+      "unpaid": 8,
+      "cents": 282156,
+      "line": 23
+    },
+    {
+      "date": "2011-11",
+      "reported": 10,
+      "paid": 5,
+      "unpaid": 5,
+      "cents": 143135,
+      "line": 24
+    },
+    {
+      "date": "2011-12",
+      "reported": 2,
+      "paid": 0,
+      "unpaid": 2,
+      "cents": 0,
+      "line": 25
+    },
+    {
+      "date": "2012-01",
+      "reported": 4,
+      "paid": 0,
+      "unpaid": 4,
+      "cents": 0,
+      "line": 26
+    },
+    {
+      "date": "2012-02",
+      "reported": 6,
+      "paid": 0,
+      "unpaid": 6,
+      "cents": 0,
+      "line": 27
+    },
+    {
+      "date": "2012-03",
+      "reported": 25,
+      "paid": 6,
+      "unpaid": 19,
+      "cents": 204897,
+      "line": 28
+    },
+    {
+      "date": "2012-04",
+      "reported": 34,
+      "paid": 6,
+      "unpaid": 28,
+      "cents": 327097,
+      "line": 29
+    },
+    {
+      "date": "2012-05",
+      "reported": 27,
+      "paid": 7,
+      "unpaid": 20,
+      "cents": 354312,
+      "line": 30
+    },
+    {
+      "date": "2012-06",
+      "reported": 27,
+      "paid": 6,
+      "unpaid": 21,
+      "cents": 556281,
+      "line": 31
+    },
+    {
+      "date": "2012-07",
+      "reported": 23,
+      "paid": 6,
+      "unpaid": 17,
+      "cents": 664188,
+      "line": 32
+    },
+    {
+      "date": "2012-08",
+      "reported": 11,
+      "paid": 3,
+      "unpaid": 8,
+      "cents": 351061,
+      "line": 33
+    },
+    {
+      "date": "2012-09",
+      "reported": 10,
+      "paid": 1,
+      "unpaid": 9,
+      "cents": 118388,
+      "line": 34
+    },
+    {
+      "date": "2012-10",
+      "reported": 11,
+      "paid": 1,
+      "unpaid": 10,
+      "cents": 90000,
+      "line": 35
+    },
+    {
+      "date": "2012-11",
+      "reported": 3,
+      "paid": 1,
+      "unpaid": 2,
+      "cents": 21677,
+      "line": 36
+    },
+    {
+      "date": "2012-12",
+      "reported": 6,
+      "paid": 1,
+      "unpaid": 5,
+      "cents": 13702,
+      "line": 37
+    },
+    {
+      "date": "2013-01",
+      "reported": 73,
+      "paid": 29,
+      "unpaid": 44,
+      "cents": 843286,
+      "line": 38
+    },
+    {
+      "date": "2013-02",
+      "reported": 194,
+      "paid": 93,
+      "unpaid": 101,
+      "cents": 5684628,
+      "line": 39
+    },
+    {
+      "date": "2013-03",
+      "reported": 340,
+      "paid": 177,
+      "unpaid": 163,
+      "cents": 9884377,
+      "line": 40
+    },
+    {
+      "date": "2013-04",
+      "reported": 624,
+      "paid": 343,
+      "unpaid": 281,
+      "cents": 18847801,
+      "line": 41
+    },
+    {
+      "date": "2013-05",
+      "reported": 207,
+      "paid": 105,
+      "unpaid": 102,
+      "cents": 6075146,
+      "line": 42
+    },
+    {
+      "date": "2013-06",
+      "reported": 103,
+      "paid": 35,
+      "unpaid": 68,
+      "cents": 2732344,
+      "line": 43
+    },
+    {
+      "date": "2013-07",
+      "reported": 140,
+      "paid": 66,
+      "unpaid": 74,
+      "cents": 3539890,
+      "line": 44
+    },
+    {
+      "date": "2013-08",
+      "reported": 57,
+      "paid": 27,
+      "unpaid": 30,
+      "cents": 1811539,
+      "line": 45
+    },
+    {
+      "date": "2013-09",
+      "reported": 42,
+      "paid": 13,
+      "unpaid": 29,
+      "cents": 1078423,
+      "line": 46
+    },
+    {
+      "date": "2013-10",
+      "reported": 18,
+      "paid": 9,
+      "unpaid": 9,
+      "cents": 481502,
+      "line": 47
+    },
+    {
+      "date": "2013-11",
+      "reported": 14,
+      "paid": 1,
+      "unpaid": 13,
+      "cents": 14408,
+      "line": 48
+    },
+    {
+      "date": "2013-12",
+      "reported": 7,
+      "paid": 0,
+      "unpaid": 7,
+      "cents": 0,
+      "line": 49
+    },
+    {
+      "date": "2014-01",
+      "reported": 59,
+      "paid": 3,
+      "unpaid": 56,
+      "cents": 75355,
+      "line": 50
+    },
+    {
+      "date": "2014-02",
+      "reported": 79,
+      "paid": 6,
+      "unpaid": 73,
+      "cents": 149463,
+      "line": 51
+    },
+    {
+      "date": "2014-03",
+      "reported": 68,
+      "paid": 7,
+      "unpaid": 61,
+      "cents": 181069,
+      "line": 52
+    },
+    {
+      "date": "2014-04",
+      "reported": 76,
+      "paid": 15,
+      "unpaid": 61,
+      "cents": 442061,
+      "line": 53
+    },
+    {
+      "date": "2014-05",
+      "reported": 57,
+      "paid": 7,
+      "unpaid": 50,
+      "cents": 377956,
+      "line": 54
+    },
+    {
+      "date": "2014-06",
+      "reported": 51,
+      "paid": 6,
+      "unpaid": 45,
+      "cents": 195179,
+      "line": 55
+    },
+    {
+      "date": "2014-07",
+      "reported": 52,
+      "paid": 6,
+      "unpaid": 46,
+      "cents": 292333,
+      "line": 56
+    },
+    {
+      "date": "2014-08",
+      "reported": 26,
+      "paid": 3,
+      "unpaid": 23,
+      "cents": 56458,
+      "line": 57
+    },
+    {
+      "date": "2014-09",
+      "reported": 21,
+      "paid": 2,
+      "unpaid": 19,
+      "cents": 164286,
+      "line": 58
+    },
+    {
+      "date": "2014-10",
+      "reported": 11,
+      "paid": 1,
+      "unpaid": 10,
+      "cents": 179910,
+      "line": 59
+    },
+    {
+      "date": "2014-11",
+      "reported": 23,
+      "paid": 3,
+      "unpaid": 20,
+      "cents": 63175,
+      "line": 60
+    },
+    {
+      "date": "2014-12",
+      "reported": 16,
+      "paid": 1,
+      "unpaid": 15,
+      "cents": 0,
+      "line": 61
+    }
+  ]
+}

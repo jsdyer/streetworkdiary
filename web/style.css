@@ -176,3 +176,47 @@ footer { margin-bottom: 2rem }
 #slowest { font-size: .92rem; color: #ffbf88 }
 @media(max-width:780px) { .closure-layout { grid-template-columns: minmax(0,1fr); gap: .7rem } }
 @media(max-width:440px) { #milestones { grid-template-columns: repeat(2,1fr) } }
+
+#pot-link{display:flex;align-items:center;flex-wrap:wrap;gap:0 .75rem;padding:.68rem .95rem;color:var(--ink);background:#ffcf77;text-decoration:none;font-weight:760}
+#pot-link:hover{text-decoration:underline}
+#pot-link span{font-size:.84rem;font-weight:550}
+#potholes{position:relative;border:0;background:#222630;color:#f7f6ef;padding:clamp(.8rem,2.25vw,2rem);border-top:7px solid #ff995b}
+#potholes :is(.meta,a){color:#ffc988}
+#potholes :focus-visible{outline:3px solid #fff;outline-offset:3px}
+#potholes .pot-kicker{color:#ffce84;text-transform:uppercase;font-weight:700;letter-spacing:.05em;font-size:.8rem;margin-top:0}
+#potholes h2{font-size:clamp(1.5rem,3vw,2.35rem)}
+#potholes p{max-width:87ch}
+#pot-main{display:grid;grid-template-columns:1fr minmax(0,1.2fr);gap:1.2rem;align-items:center}
+#pot-main p{margin:.5rem 0;line-height:1.42}
+#pot-metrics{display:flex;flex-wrap:wrap;gap:6px;margin-block:.8rem}
+#pot-metrics button,#pot-peak,#pot-jump{border:1px solid #abb0bf;border-radius:.4rem;padding:.5rem .75rem;background:#343b48}
+#pot-metrics [aria-pressed=true],#potholes button:hover{color:#232630;background:#ffd388}
+#pot-month{background:#ffedcb;color:#222630;border-radius:8px;display:flex;align-items:center;gap:0 .9rem;flex-wrap:wrap;line-height:1.6;padding:.7rem 1rem;font-size:.99rem;font-variant-numeric:tabular-nums;box-shadow:0 5px #b77840}
+#pot-month strong:first-child{font-size:1.18rem;width:100%}
+#pot-month strong:last-child{font-size:1.35rem;flex-basis:100%}
+#pot-annual{font-size:.94rem}
+#pot-flag{border-left:4px solid #ffbc74;padding-left:.6rem}
+#pot-road{position:relative;display:block;height:45px;margin:.35rem 0;background:repeating-linear-gradient(to right,#e5c176 0 22px,transparent 22px 39px) left 28px / auto 3px no-repeat}
+#pot-road svg{position:absolute;bottom:10px;width:61px;left:var(--travel);transform:translateX(calc(-1 * var(--travel)));pointer-events:none}
+#pot-seek{display:block;accent-color:#ffb85e;width:100%;cursor:pointer;height:1.4rem;margin-top:-.4rem}
+#pot-calendar{display:grid;grid-template-columns:3rem repeat(12,minmax(0,1fr));gap:.25rem;margin:1rem 0}
+#pot-calendar>*{grid-column:var(--mon);grid-row:var(--yr);align-self:center;text-align:center;font-size:.84rem;font-weight:650}
+#pot-calendar .pothole{display:grid;place-items:center;background:#373d4a;padding:0;border:1px solid transparent;border-radius:.4rem;min-width:0}
+#pot-calendar .pothole span{display:block;width:36px;height:36px;border-radius:50%;background:#ffa564;transform:scale(var(--disc))}
+#pot-calendar .pothole:is(:hover,[aria-pressed=true]){background:#643818;border-color:#ffedc4}
+#pot-calendar .pothole[aria-pressed=true]{outline:2px solid #ffedc4}
+#pot-calendar .pothole:focus-visible{outline:3px solid #5eedeb}
+#pot-how{font-size:.92rem;color:#e0dfd9}
+#pot-peak,#pot-jump{margin:.25rem .25rem .25rem 0}
+@media(prefers-reduced-motion:no-preference){
+#pot-calendar .pothole span{transition:transform .32s}
+#pot-road svg{transition:left .18s,transform .18s}
+}
+@media(max-width:760px){
+#pot-calendar{grid-template-columns:2rem repeat(var(--years),minmax(0,1fr));gap:3px}
+#pot-calendar>*{grid-row:var(--mon);grid-column:var(--yr);font-size:.79rem}
+#pot-main{grid-template-columns:1fr;gap:.2rem}
+#pot-metrics button{font-size:.9rem;padding:.44rem}
+#pot-peak,#pot-jump{font-size:.9rem}
+#potholes p{font-size:.92rem}
+}

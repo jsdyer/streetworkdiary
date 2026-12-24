@@ -154,6 +154,26 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?city=toronto&week=2012-01-01")
                 page.wait_for_selector("#filter-note")
                 assert page.locator("#week").input_value() == "2025-04-01"
+                page.click('#pot-link')
+                assert page.locator('.pothole').count()==60
+                assert '$98,843.77' in page.inner_text('#pot-month')
+                assert 'row 40' in page.inner_text('#pot-record')
+                for width in (1280,320):
+                    page.set_viewport_size({'width':width,'height':870})
+                    page.click('#pot-jump')
+                    for unit,month in [('claims','April'),('paid','May'),('amount','July')]:
+                        page.click('#pot-'+unit)
+                        assert month in page.inner_text('#pot-annual')
+                    assert '$188,478.01' in page.inner_text('#pot-peak')
+                    page.click('#pot-peak')
+                    assert 'April 2013' in page.inner_text('#pot-month')
+                    page.locator('#pot-seek').press('End')
+                    assert page.locator('#pot-flag').is_visible()
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.reload()
+                    page.wait_for_selector('#pot-flag')
+                    page.locator('.pothole').first.press('ArrowRight')
+                    assert ('January 2011' if width==320 else 'February 2010') in page.inner_text('#pot-month')
                 assert not errors, errors
                 browser.close()
             print(

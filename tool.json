@@ -1,7 +1,7 @@
 {
   "id": "streetworkdiary",
   "title": "Streetwork Diary",
-  "description": "Map street requests in Halifax, Vancouver and Toronto. See which cases closed, which recorded service and how outcomes vary by area.",
+  "description": "Map service requests in Halifax, Vancouver and Toronto or explore five years of Edmonton pothole claims and payouts.",
   "category": "places",
   "tags": [
     "halifax",
@@ -14,7 +14,10 @@
     "potholes",
     "sidewalks",
     "graffiti",
-    "wards"
+    "wards",
+    "Edmonton",
+    "pothole payouts",
+    "road damage claims"
   ],
   "icon": "map",
   "url": "/streetworkdiary/",
@@ -23,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Two intake weeks per city from Halifax Cityworks, Vancouver 3-1-1 and Toronto 311, mapped to municipal boundaries.",
+    "detail": "The request maps cover two intake weeks per city. A separate City of Edmonton file reports monthly pothole claims and payouts for 2010–2014.",
     "cadence": "Weekly",
     "probes": [
       {

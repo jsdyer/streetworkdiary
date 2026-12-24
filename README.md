@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 In Halifax, choose Street Surface Maintenance for April 1–7, 2025 and open Time to closure. At day 7, 136 of 142 requests were marked closed. At day 30 the count reaches 141. Move the slider to see when the last request closed. Compare a newer intake week to see how many requests have had too little follow-up.
 Choose Vancouver and keep the April 1–7, 2025 pothole cases. Compare the number marked “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In Toronto, “Closed” and “Completed” are separate statuses. In Halifax, a populated resolution field can describe a referral. Select a shaded area or a name in the table to inspect its records and download a CSV.
+Open Edmonton pothole payouts and try 2012. The most claims were recorded in April, the most payouts in May and the most dollars in July. Select March 2013 to inspect the $98,843.77 in CSV row 40.
 <!-- /coolcode:guide -->
 
 ## [Time to closure](https://coolcode.ca/streetworkdiary/?city=halifax&days=30#closures)
@@ -62,3 +63,9 @@ The build emits a descriptive page title, canonical URL, social preview metadata
 static `WebApplication` JSON-LD for the free browser tool. The visible application
 name stays unchanged. Edit the search title in `web/index.html`; application details
 come from `tool.json`. No ratings or reviews are invented.
+
+## Pothole payouts
+
+[Explore Edmonton’s monthly claims](https://coolcode.ca/streetworkdiary/#potholes). The [City of Edmonton file](https://data.edmonton.ca/d/t2dn-x2z2) records monthly totals for 2010–2014. It is a fixed historical series separate from the three cities’ weekly request checks. Claims and payments do not identify repairs or individual outcomes. December 2014 has a recorded payout with zero dollars. Both entries are preserved.
+
+The checked CSV is in `data/`. To review a later release, download the CSV URL in `data/potholes.json` to a new dated file and review dates, the six headings, licensing and comparability. Keep earlier files. Update filename, SHA-256, coverage, example date and retrieval date in that manifest. Run `python3 scripts/potholes.py > /tmp/calendar.json`, check the annual peaks, then copy to `web/data/potholes.json`. Confirm the historical date labels, tests and presets before following the existing build and publication procedure. The parser trims padded names, checks that paid and unpaid claims sum to reported claims, reads dollars with comma grouping into exact cents and rejects missing months. The URL preserves the calendar month and measure independently of map filters.

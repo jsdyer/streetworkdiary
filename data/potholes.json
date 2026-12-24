@@ -1,0 +1,11 @@
+{
+  "file": "potholes-2010-2014-checked-2026-12-24.csv",
+  "sha256": "2cbb6d04f32c1db0806709fc7e1a83abec9162c6cdf620783d9ba3d209387146",
+  "publisher": "City of Edmonton",
+  "source": "https://data.edmonton.ca/d/t2dn-x2z2",
+  "csv": "https://data.edmonton.ca/api/v3/views/t2dn-x2z2/export.csv",
+  "retrieved": "2026-12-24",
+  "first": 2010,
+  "last": 2014,
+  "example": "2013-03"
+}

@@ -210,6 +210,7 @@ try {
   };
   setTypes();
   initial = false;
+  if (location.hash === '#potholes') by('potholes').scrollIntoView();
   if (location.hash === '#closures' && key !== 'toronto') by('closures').scrollIntoView();
 } catch {
   by('work').hidden = true;
