@@ -177,9 +177,6 @@ footer { margin-bottom: 2rem }
 @media(max-width:780px) { .closure-layout { grid-template-columns: minmax(0,1fr); gap: .7rem } }
 @media(max-width:440px) { #milestones { grid-template-columns: repeat(2,1fr) } }
 
-#pot-link{display:flex;align-items:center;flex-wrap:wrap;gap:0 .75rem;padding:.68rem .95rem;color:var(--ink);background:#ffcf77;text-decoration:none;font-weight:760}
-#pot-link:hover{text-decoration:underline}
-#pot-link span{font-size:.84rem;font-weight:550}
 #potholes{position:relative;border:0;background:#222630;color:#f7f6ef;padding:clamp(.8rem,2.25vw,2rem);border-top:7px solid #ff995b}
 #potholes :is(.meta,a){color:#ffc988}
 #potholes :focus-visible{outline:3px solid #fff;outline-offset:3px}

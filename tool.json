@@ -1,7 +1,7 @@
 {
   "id": "streetworkdiary",
   "title": "Streetwork Diary",
-  "description": "Map service requests in Halifax, Vancouver and Toronto or explore five years of Edmonton pothole claims and payouts.",
+  "description": "Guess Edmonton’s pothole claims, or map street requests in Halifax, Vancouver and Toronto.",
   "category": "places",
   "tags": [
     "halifax",
@@ -17,7 +17,11 @@
     "wards",
     "Edmonton",
     "pothole payouts",
-    "road damage claims"
+    "road damage claims",
+    "pothole game",
+    "street repairs",
+    "pothole claims",
+    "claims calendar"
   ],
   "icon": "map",
   "url": "/streetworkdiary/",

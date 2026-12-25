@@ -35,7 +35,53 @@ def main():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                root = f"http://127.0.0.1:{server.server_port}/example-tool/"
+                page.goto(root)
+                page.wait_for_selector("#road-choices button")
+                assert page.locator("#work").is_hidden()
+                assert page.locator("#road-b-value").inner_text() == "?"
+                assert page.locator("#road-choices button").all_text_contents() == ["76", "218", "624"]
+                page.locator("#road-choices button").last.press("Enter")
+                assert page.url == root + "?road=2012-04,2013-04&measure=reported&view=reveal"
+                assert "18.4" in page.inner_text("#road-question")
+                assert "Right on" in page.inner_text("#road-feedback")
+                assert page.locator(".year-bars i").count() == 36
+                assert page.locator("#road-peaks a").all_text_contents() == [
+                    "April 2012 →", "May 2012 →", "July 2012 →"
+                ]
+                assert "row 41" in page.inner_text("#road-receipts")
+                page.reload()
+                page.wait_for_selector("#road-answer")
+                assert "Right on" not in page.inner_text("#road-feedback")
+                page.click("#road-paid")
+                assert "343" in page.inner_text("#road-result")
+                page.click("#road-cents")
+                assert "$188,478.01" in page.inner_text("#road-result")
+                page.click("#road-replay")
+                page.emulate_media(reduced_motion="reduce")
+                page.locator("#road-replay").wait_for(state="hidden")
+                page.set_viewport_size({"width": 320, "height": 760})
+                round_count = page.evaluate("async () => (await import('./race-model.mjs')).rounds.length")
+                for _ in range(round_count):
+                    page.click("#road-next")
+                    assert page.locator("#road-choices button").count() == 3
+                    page.click("#road-skip")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert "624" in page.inner_text("#road-result")
+                page.click("#road-choose")
+                page.select_option("#road-b","2012-04")
+                page.click("#road-settings button")
+                assert "different months" in page.inner_text("#road-note")
+                page.select_option("#road-b","2014-12")
+                page.click("#road-settings button")
+                page.click("#road-skip")
+                assert "zero dollars" in page.inner_text("#road-feedback")
+                page.locator("#road-receipts a").last.click()
+                page.wait_for_selector("#pot-flag")
+                assert "row 61" in page.inner_text("#pot-record")
+                assert page.locator("#work").is_hidden()
+                page.set_viewport_size({"width": 1280, "height": 1000})
+                page.click("#halifax")
                 page.locator("#work").wait_for()
                 page.locator("#tile-notice").wait_for()
                 page.unroute("https://tile.openstreetmap.org/**")
@@ -176,9 +222,7 @@ def main():
                     assert ('January 2011' if width==320 else 'February 2010') in page.inner_text('#pot-month')
                 assert not errors, errors
                 browser.close()
-            print(
-                "Browser checks passed: project subpath, filters, data export and mobile layout"
-            )
+            print("Browser checks passed for the game, payout calendar, request maps, exports and mobile layouts")
         finally:
             server.shutdown()
 

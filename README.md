@@ -1,12 +1,24 @@
 # Streetwork Diary
 
-[Open Streetwork Diary](https://coolcode.ca/streetworkdiary/). Map selected municipal street requests across two intake weeks in each of three cities. By Jeffrey Dyer.
+[Open Streetwork Diary](https://coolcode.ca/streetworkdiary/). Guess how many pothole claims Edmonton recorded or map street requests across two intake weeks in each of Halifax, Vancouver and Toronto. By Jeffrey Dyer.
 
 <!-- coolcode:guide -->
-In Halifax, choose Street Surface Maintenance for April 1–7, 2025 and open Time to closure. At day 7, 136 of 142 requests were marked closed. At day 30 the count reaches 141. Move the slider to see when the last request closed. Compare a newer intake week to see how many requests have had too little follow-up.
-Choose Vancouver and keep the April 1–7, 2025 pothole cases. Compare the number marked “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In Toronto, “Closed” and “Completed” are separate statuses. In Halifax, a populated resolution field can describe a referral. Select a shaded area or a name in the table to inspect its records and download a CSV.
-Open Edmonton pothole payouts and try 2012. The most claims were recorded in April, the most payouts in May and the most dollars in July. Select March 2013 to inspect the $98,843.77 in CSV row 40.
+Guess how many pothole claims Edmonton recorded in April 2013 after 34 the previous April. Race the two trucks again with paid claims or dollars. Check the busiest months in 2012, then pick two months of your own. On the Halifax map, try Street Surface Maintenance for April 1–7, 2025. The city marked 136 of 142 requests closed by day 7, rising to 141 by day 30. A closure may mean a referral.
 <!-- /coolcode:guide -->
+
+## [Edmonton pothole game](https://coolcode.ca/streetworkdiary/?road=2012-04,2013-04&measure=reported&view=play)
+
+Start with the first truck’s monthly total. Pick the second number or choose **Show the answer** to skip scoring. All the choices are published amounts for that measure. Each stripe grows in proportion to the month’s total divided by the larger of the two. When both totals are zero the trucks stay at the start. These positions illustrate totals. They provide no information about road conditions, distances or vehicle speeds. The game respects reduced motion and supports Tab and Enter.
+
+[The opening answer](https://coolcode.ca/streetworkdiary/?road=2012-04,2013-04&measure=reported&view=reveal) comes from rows 29 and 41 of the City of Edmonton CSV, counting the header as row 1. In April 2012, Edmonton recorded 34 reported claims. In April 2013, it recorded 624, about 18.4 times as many. The 343 paid claims and 281 unpaid claims in the April 2013 row sum to 624. The row also shows $188,478.01 paid. Months in the file cannot tell us the lag between an individual report and a payment. The monthly series and the city service request maps describe different things.
+
+Change the measure between reported claims, paid claims and dollars. The year charts each scale to the highest month for that measure, marking every tie. Select the month to open the calendar at that record. Use **Pick two months** to compare any two distinct dates in the archive. The 60 months give 3,540 ordered pairs, each with three measures. The guess stays in this tab. A copied link includes both months, the measure and whether to show the answer. A host receives those parameters when someone opens the link. Only opening a city map loads OpenStreetMap tiles.
+
+### Expand or customize
+
+To add a featured round, append `['2010-11','2011-10','cents']` to `rounds` in `web/race-model.mjs`. Select two distinct published months and `reported`, `paid` or `cents`. The first available pair opens by default. Recheck the opening round, the final odd zero-dollar case and the configured pairs in the browser tests when editing the list. Rebuild, test and publish as below. To add another period to the archive, follow **Pothole payouts** below and preserve older source editions.
+
+On the [Vancouver map](https://coolcode.ca/streetworkdiary/?city=vancouver), keep the April 1–7, 2025 pothole cases. Compare “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In [Toronto](https://coolcode.ca/streetworkdiary/?city=toronto), “Closed” and “Completed” are separate statuses. Choose a shaded area or a name in the table to inspect its records and download a CSV.
 
 ## [Time to closure](https://coolcode.ca/streetworkdiary/?city=halifax&days=30#closures)
 
